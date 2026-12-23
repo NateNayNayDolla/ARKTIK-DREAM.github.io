@@ -33,6 +33,7 @@
     .cart-row { display: flex; justify-content: space-between; gap: 16px; margin: 10px 0; }
     .remove-item { background: transparent; border: 1px solid #555; color: white; padding: 4px 9px; cursor: pointer; }
     #cart-total { font-weight: bold; }
+    #checkout-button:disabled { background: #333; color: #aaa; cursor: not-allowed; }
     #cart-note { color: #999; font-size: 13px; }
     @media (max-width: 750px) { .product-grid { grid-template-columns: 1fr; max-width: 440px; } .products h2 { font-size: 25px; } }
   </style>
@@ -81,10 +82,65 @@
       </div>
     </section>
 
+    <section class="drop-banner" style="margin: 0 auto 55px; text-align: center;" aria-label="Our business model">
+      <div class="status">OUR BUSINESS MODEL</div>
+      <h3>THE BEST STILL FALL</h3>
+      <p>Even the best fall. What matters is getting back up. We make streetwear for people who keep going.</p>
+    </section>
+
     <section class="drop-banner" style="margin: 0 auto 55px; text-align: center;" aria-label="Christmas launch announcement">
       <h3>SEE YOU ON CHRISTMAS.</h3>
       <p>Our collection goes live December 25, 2026. Follow along and get ready.</p>
     </section>
+
+    <section id="cart" aria-label="Shopping cart">
+      <h3>YOUR CART</h3>
+      <ul id="cart-items"></ul>
+      <p id="cart-total">Total: $0.00</p>
+      <p id="cart-note">Your cart is empty. Items open for sale with the Christmas drop.</p>
+      <button type="button" id="checkout-button" disabled>CHECKOUT COMING SOON</button>
+    </section>
   </main>
+  <script>
+    const STORE_OPEN = false; // change to true when you're ready to sell
+    const cart = [];
+    const list = document.getElementById('cart-items');
+
+    function showCart() {
+      list.innerHTML = '';
+      let cents = 0;
+      cart.forEach((item, i) => {
+        cents += item.cents;
+        const row = document.createElement('li');
+        row.className = 'cart-row';
+        const label = document.createElement('span');
+        label.textContent = item.name + ' - $' + (item.cents / 100).toFixed(2);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'remove-item';
+        remove.textContent = 'Remove';
+        remove.onclick = () => { cart.splice(i, 1); showCart(); };
+        row.append(label, remove);
+        list.append(row);
+      });
+      document.getElementById('cart-total').textContent = 'Total: $' + (cents / 100).toFixed(2);
+      document.getElementById('cart-note').textContent = cart.length
+        ? 'Online payment is not set up yet.'
+        : 'Your cart is empty.' + (STORE_OPEN ? '' : ' Items open for sale with the Christmas drop.');
+    }
+
+    if (STORE_OPEN) {
+      document.querySelectorAll('.product-card').forEach(card => {
+        const button = card.querySelector('button');
+        const name = card.querySelector('h3').textContent;
+        const cents = Math.round(parseFloat(card.querySelector('.price').textContent.slice(1)) * 100);
+        button.disabled = false;
+        button.textContent = 'ADD TO CART';
+        button.setAttribute('aria-label', 'Add ' + name + ' to cart');
+        button.onclick = () => { cart.push({ name, cents }); showCart(); };
+      });
+      showCart();
+    }
+  </script>
 </body>
 </html>
