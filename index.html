@@ -11,10 +11,10 @@
     .products { background: #080808; color: white; text-align: center; padding: 65px 20px; }
     .products h2 { font-size: 32px; letter-spacing: 4px; }
     .subtitle { color: #aaa; margin-bottom: 24px; }
-    .drop-banner { max-width: 850px; margin: 0 auto 42px; padding: 22px 18px; border: 1px solid #777; background: linear-gradient(135deg, #191919, #090909); }
-    .drop-banner .status { color: #f0f0f0; font-size: 12px; font-weight: bold; letter-spacing: 4px; }
-    .drop-banner h3 { margin: 10px 0; font-size: clamp(25px, 5vw, 42px); letter-spacing: 3px; }
-    .drop-banner p { margin: 0; color: #bbb; letter-spacing: 1px; }
+    .status-banner { max-width: 850px; margin: 0 auto 42px; padding: 22px 18px; border: 1px solid #777; background: linear-gradient(135deg, #191919, #090909); }
+    .status-banner .status { color: #f0f0f0; font-size: 12px; font-weight: bold; letter-spacing: 4px; }
+    .status-banner h3 { margin: 10px 0; font-size: clamp(25px, 5vw, 42px); letter-spacing: 3px; }
+    .status-banner p { margin: 0; color: #bbb; letter-spacing: 1px; }
     .product-card button:disabled { background: #333; color: #aaa; cursor: not-allowed; letter-spacing: 2px; }
     .product-card button:disabled:hover { background: #333; }
     .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; max-width: 1150px; margin: auto; }
@@ -43,10 +43,8 @@
     <section class="products">
       <h2>ARKTIC DREAM COLLECTION</h2>
       <p class="subtitle">Built Different. Dream Without Limits.</p>
-      <div class="drop-banner" role="status" aria-live="polite">
+      <div class="status-banner" role="status" aria-live="polite">
         <div class="status">CURRENTLY SOLD OUT</div>
-        <h3>CHRISTMAS DAY DROP</h3>
-        <p>DECEMBER 25, 2026 · THE WAIT IS ALMOST OVER</p>
       </div>
       <div class="product-grid">
         <article class="product-card">
@@ -82,27 +80,21 @@
       </div>
     </section>
 
-    <section class="drop-banner" style="margin: 0 auto 55px; text-align: center;" aria-label="Our business model">
+    <section class="status-banner" style="margin: 0 auto 55px; text-align: center;" aria-label="Our business model">
       <div class="status">OUR BUSINESS MODEL</div>
       <h3>THE BEST STILL FALL</h3>
       <p>Even the best fall. What matters is getting back up. We make streetwear for people who keep going.</p>
-    </section>
-
-    <section class="drop-banner" style="margin: 0 auto 55px; text-align: center;" aria-label="Christmas launch announcement">
-      <h3>SEE YOU ON CHRISTMAS.</h3>
-      <p>Our collection goes live December 25, 2026. Follow along and get ready.</p>
     </section>
 
     <section id="cart" aria-label="Shopping cart">
       <h3>YOUR CART</h3>
       <ul id="cart-items"></ul>
       <p id="cart-total">Total: $0.00</p>
-      <p id="cart-note">Your cart is empty. Items open for sale with the Christmas drop.</p>
+      <p id="cart-note">Your cart is empty.</p>
       <button type="button" id="checkout-button" disabled>CHECKOUT COMING SOON</button>
     </section>
   </main>
   <script>
-    const STORE_OPEN = false; // change to true when you're ready to sell
     const cart = [];
     const list = document.getElementById('cart-items');
 
@@ -124,22 +116,7 @@
         list.append(row);
       });
       document.getElementById('cart-total').textContent = 'Total: $' + (cents / 100).toFixed(2);
-      document.getElementById('cart-note').textContent = cart.length
-        ? 'Online payment is not set up yet.'
-        : 'Your cart is empty.' + (STORE_OPEN ? '' : ' Items open for sale with the Christmas drop.');
-    }
-
-    if (STORE_OPEN) {
-      document.querySelectorAll('.product-card').forEach(card => {
-        const button = card.querySelector('button');
-        const name = card.querySelector('h3').textContent;
-        const cents = Math.round(parseFloat(card.querySelector('.price').textContent.slice(1)) * 100);
-        button.disabled = false;
-        button.textContent = 'ADD TO CART';
-        button.setAttribute('aria-label', 'Add ' + name + ' to cart');
-        button.onclick = () => { cart.push({ name, cents }); showCart(); };
-      });
-      showCart();
+      document.getElementById('cart-note').textContent = cart.length ? 'Online payment is not set up yet.' : 'Your cart is empty.';
     }
   </script>
 </body>
