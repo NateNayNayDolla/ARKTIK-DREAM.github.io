@@ -21,8 +21,6 @@
     .product-card { background: #151515; padding: 20px; border: 1px solid #292929; border-radius: 8px; }
     .product-image { height: 300px; background: linear-gradient(145deg, #292929, #111); overflow: hidden; display: grid; place-items: center; }
     .product-image img { width: 100%; height: 100%; object-fit: cover; }
-    .product-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
-    .product-gallery img { min-width: 0; }
     .image-placeholder { color: #777; font-size: 12px; letter-spacing: 2px; }
     .product-card h3 { font-size: 20px; }
     .product-card p { color: #aaa; min-height: 45px; line-height: 1.5; }
@@ -60,8 +58,7 @@
           <button type="button" disabled aria-label="Arktic Shadow Jacket is out of stock">OUT OF STOCK</button>
         </article>
         <article class="product-card">
-          <div class="product-image product-gallery">
-            <img src="images/hooded-jacket.jpg" alt="Arktic Hooded Jacket front view" onerror="this.onerror=null;this.src='images/shadow-jacket.jpg';">
+          <div class="product-image">
             <img src="images/IMG_2045.jpg" alt="Arktic hooded jacket worn by model" onerror="this.style.display='none';">
           </div>
           <h3>Arktic Hooded Jacket</h3>
